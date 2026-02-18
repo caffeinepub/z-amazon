@@ -1,0 +1,172 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-core-storefront-experience-for-z-amazon-a-home-page-that-highlights-featured-products-a-product-listing-browse-page-with-category-filtering-and-sorting-a-search-experience-and-a-product-details-page-with-images-price-rating-description-and-an-add-to-cart-action",
+      "featureTitle": "Create the core storefront experience for Z-Amazon: a home page that highlights featured products, a product listing/browse page with category filtering and sorting, a search experience, and a product details page with images, price, rating, description, and an “Add to cart” action.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/products/ProductCard.tsx",
+        "frontend/src/components/products/ProductImage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx",
+        "frontend/src/pages/ProductsPage.tsx",
+        "frontend/src/pages/SearchPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-shopping-cart-flow-add-remove-items-adjust-quantities-view-subtotal-and-persist-the-cart-across-page-refreshes-for-the-same-signed-in-user",
+      "featureTitle": "Implement a shopping cart flow: add/remove items, adjust quantities, view subtotal, and persist the cart across page refreshes for the same signed-in user.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/hooks/useCart.ts",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/state/cart.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-simple-checkout-and-orders-flow-allow-a-signed-in-user-to-place-an-order-from-the-cart-using-a-basic-shipping-form-name-address-phone-and-store-the-order-provide-an-orders-page-where-users-can-view-their-order-history-and-order-details",
+      "featureTitle": "Implement a simple checkout and orders flow: allow a signed-in user to place an order from the cart using a basic shipping form (name, address, phone) and store the order; provide an Orders page where users can view their order history and order details.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/RequireAuth.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrderDetailPage.tsx",
+        "frontend/src/pages/OrdersPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-minimal-admin-interface-to-manage-the-product-catalog-create-edit-delete-products-manage-categories-set-featured-products-restrict-admin-actions-to-an-allowlisted-set-of-principals-stored-in-the-backend",
+      "featureTitle": "Build a minimal admin interface to manage the product catalog (create, edit, delete products; manage categories; set featured products). Restrict admin actions to an allowlisted set of principals stored in the backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/CategoryEditorDialog.tsx",
+        "frontend/src/components/admin/ProductEditorDialog.tsx",
+        "frontend/src/components/admin/RequireAdmin.tsx",
+        "frontend/src/pages/admin/AdminCategoriesPage.tsx",
+        "frontend/src/pages/admin/AdminDashboardPage.tsx",
+        "frontend/src/pages/admin/AdminProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-consistent-distinct-visual-theme-for-z-amazon-not-using-a-blue-purple-palette-define-typography-spacing-and-a-cohesive-color-system-and-apply-it-across-all-pages-and-components-header-navigation-buttons-cards-forms",
+      "featureTitle": "Add a consistent, distinct visual theme for Z-Amazon (not using a blue/purple palette): define typography, spacing, and a cohesive color system, and apply it across all pages and components (header, navigation, buttons, cards, forms).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-ux-and-data-handling-quality-loading-states-empty-states-error-states-and-form-validation-for-checkout-and-admin-product-editing",
+      "featureTitle": "Add basic UX and data-handling quality: loading states, empty states, error states, and form validation for checkout and admin product editing.",
+      "files": [
+        "frontend/src/components/admin/CategoryEditorDialog.tsx",
+        "frontend/src/components/admin/ProductEditorDialog.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx",
+        "frontend/src/pages/ProductsPage.tsx",
+        "frontend/src/pages/SearchPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-use-generated-static-image-assets-for-z-amazon-branding-and-hero-visuals-and-render-them-in-the-ui-from-frontend-public-assets-generated",
+      "featureTitle": "Use generated static image assets for Z-Amazon branding and hero visuals, and render them in the UI from frontend/public/assets/generated.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

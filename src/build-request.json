@@ -1,0 +1,188 @@
+{
+  "kind": "build_request",
+  "title": "Build Amazon-like e-commerce MVP named Z-Amazon",
+  "projectName": "Z-Amazon",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the core storefront experience for Z-Amazon: a home page that highlights featured products, a product listing/browse page with category filtering and sorting, a search experience, and a product details page with images, price, rating, description, and an “Add to cart” action.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Amazon jaisi website banana chahte ho jiska naam Z-Amazon ho"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can browse a list of products and open a product detail view.",
+        "Users can filter by category and sort (e.g., price ascending/descending, rating).",
+        "Users can search products by name/keywords and see matching results.",
+        "Product detail page shows at least: name, price, description, rating, images, and an Add to cart button."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a shopping cart flow: add/remove items, adjust quantities, view subtotal, and persist the cart across page refreshes for the same signed-in user.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Amazon jaisi website banana chahte ho jiska naam Z-Amazon ho"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add items to a cart from product list and product detail pages.",
+        "Users can change quantity and remove items from the cart.",
+        "Cart subtotal updates correctly as quantities change.",
+        "Cart is restored after reload for the same authenticated user."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a simple checkout and orders flow: allow a signed-in user to place an order from the cart using a basic shipping form (name, address, phone) and store the order; provide an Orders page where users can view their order history and order details.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Amazon jaisi website banana chahte ho jiska naam Z-Amazon ho"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout requires the user to be signed in with Internet Identity.",
+        "User can enter shipping fields (name, address, phone) and place an order.",
+        "Placing an order clears the cart and creates an order record.",
+        "Orders page lists previous orders and allows viewing order detail (items, totals, shipping info, date/status)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a minimal admin interface to manage the product catalog (create, edit, delete products; manage categories; set featured products). Restrict admin actions to an allowlisted set of principals stored in the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Amazon jaisi website banana chahte ho jiska naam Z-Amazon ho"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Non-admin users cannot access admin controls (UI hides them; backend rejects calls).",
+        "Admins can create, edit, and delete products and categories.",
+        "Admins can mark/unmark products as featured.",
+        "Product changes are reflected immediately in the storefront after refresh."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create Motoko backend data models and APIs to support products, categories, featured products, carts, and orders, including stable storage so data persists across canister upgrades.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Amazon jaisi website banana chahte ho jiska naam Z-Amazon ho"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query/update methods needed for: list/search products, get product by id, list categories, get/set featured products, CRUD products/categories (admin-only), get/update cart, place order, list/get orders.",
+        "Data for products/categories/orders persists after redeploy/upgrade (stable state)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a consistent, distinct visual theme for Z-Amazon (not using a blue/purple palette): define typography, spacing, and a cohesive color system, and apply it across all pages and components (header, navigation, buttons, cards, forms).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Amazon jaisi website banana chahte ho jiska naam Z-Amazon ho"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App uses a coherent theme across all views (no default-template look).",
+        "Primary and secondary actions are visually consistent across pages.",
+        "Layout includes a clear header with search and cart access, and a footer."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add basic UX and data-handling quality: loading states, empty states, error states, and form validation for checkout and admin product editing.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Amazon jaisi website banana chahte ho jiska naam Z-Amazon ho"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All main pages show appropriate loading indicators while fetching data.",
+        "Empty cart/orders/search results have clear empty-state messaging.",
+        "Network/backend failures surface readable error messages.",
+        "Checkout/admin forms validate required fields and show inline errors."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Use generated static image assets for Z-Amazon branding and hero visuals, and render them in the UI from frontend/public/assets/generated.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Amazon jaisi website banana chahte ho jiska naam Z-Amazon ho"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated logo is used in the header (and optionally favicon if supported by template).",
+        "Generated home hero/banner image is displayed on the home page.",
+        "Assets are loaded from the frontend static public folder (not served via backend)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no multi-canister or microservices).",
+    "Do not edit any frontend files under the immutable paths listed in SYSTEM_CONTEXT; compose existing UI components instead.",
+    "Use Internet Identity for authentication (no third-party auth providers).",
+    "Do not add external databases or non-Motoko backend services."
+  ],
+  "nonGoals": [
+    "Real payment processing and PCI-compliant checkout (use a simple “place order” flow only).",
+    "Real-time chat or WebSocket-based features.",
+    "Full Amazon feature parity (e.g., recommendations engine, complex seller marketplace, returns/refunds workflows).",
+    "Third-party shipping integrations or address validation services."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Z-Amazon wordmark logo, modern retail style (z-amazon-logo.dim_512x256.png)",
+      "Home page hero banner with abstract e-commerce imagery, warm palette, no text (z-amazon-hero.dim_1600x600.png)",
+      "Small set of category icon illustrations in a consistent style (categories-icons-set.dim_1024x1024.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for any user-facing text in the app UI and copy."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

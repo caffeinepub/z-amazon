@@ -1,0 +1,349 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Z-Amazon frontend MVP (storefront, cart, checkout, orders, admin, theming, UX, assets)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Core storefront: home featured section, browse with category filter + sorting, search, and product detail with Add to cart.",
+      "acceptanceCriteria": [
+        "Users can browse a list of products and open a product detail view.",
+        "Users can filter by category and sort (e.g., price ascending/descending, rating).",
+        "Users can search products by name/keywords and see matching results.",
+        "Product detail page shows at least: name, price, description, rating, images, and an Add to cart button."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app router + shell wiring for storefront routes (home, browse, search results, product details) and shared layout (header/footer)."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Implement home page UI including featured products section (from backend capability) and entry points to browse/search."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "create",
+          "description": "Implement product listing/browse page with category filtering and sorting controls; fetch products/categories via backend capability."
+        },
+        {
+          "path": "frontend/src/pages/SearchPage.tsx",
+          "operation": "create",
+          "description": "Implement search experience (keyword input + results list) using client-side filtering over fetched products (or backend search capability if later added)."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "create",
+          "description": "Implement product details page showing name, price, description, rating placeholder (until backend provides rating), image, and Add to cart action."
+        },
+        {
+          "path": "frontend/src/components/products/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create reusable product card used across home/browse/search, including image, name, price, and Add to cart button."
+        },
+        {
+          "path": "frontend/src/components/products/ProductImage.tsx",
+          "operation": "create",
+          "description": "Create product image renderer with fallback handling for broken/missing imageUrl."
+        },
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for fetching products, featured products, single product, categories, and products by category using the generated backend actor."
+        },
+        {
+          "path": "frontend/src/hooks/useCategories.ts",
+          "operation": "create",
+          "description": "Add React Query hook(s) to fetch categories and expose loading/error states for filters/navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Shopping cart flow with add/remove, quantity changes, subtotal, and persistence across refresh for the same signed-in user.",
+      "acceptanceCriteria": [
+        "Users can add items to a cart from product list and product detail pages.",
+        "Users can change quantity and remove items from the cart.",
+        "Cart subtotal updates correctly as quantities change.",
+        "Cart is restored after reload for the same authenticated user."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/state/cart.ts",
+          "operation": "create",
+          "description": "Create cart state utilities to normalize cart items, compute subtotal (using product prices), and merge/validate quantities."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Implement cart hook that loads/saves cart: for authenticated users sync with backend capabilities (getCart/updateCart/clearCart), for guests persist to localStorage; expose add/remove/updateQuantity and derived subtotal."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create cart page UI: line items, quantity stepper, remove actions, subtotal, and navigation to checkout; show empty/loading/error states."
+        },
+        {
+          "path": "frontend/src/components/cart/CartDrawerOrSheet.tsx",
+          "operation": "create",
+          "description": "Add compact cart preview UI (drawer/sheet) accessible from the header using shadcn-ui primitives (e.g., Sheet, Button) to provide quick access. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/cart/QuantityControl.tsx",
+          "operation": "create",
+          "description": "Add quantity adjuster control using shadcn-ui components (e.g., Button, Input) with disabled states and validation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "create",
+          "description": "Implement header with cart access + cart count badge sourced from useCart; include search input that navigates to Search page."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Cart route (/cart) and connect header cart access to CartPage and/or cart drawer/sheet."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Checkout + orders: signed-in users place orders with shipping form; orders history + order detail views.",
+      "acceptanceCriteria": [
+        "Checkout requires the user to be signed in with Internet Identity.",
+        "User can enter shipping fields (name, address, phone) and place an order.",
+        "Placing an order clears the cart and creates an order record.",
+        "Orders page lists previous orders and allows viewing order detail (items, totals, shipping info, date/status)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/RequireAuth.tsx",
+          "operation": "create",
+          "description": "Create a route guard that requires Internet Identity login for protected routes (checkout, orders, admin) and shows an access-required screen with a login button (using the authorization component guidance). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Implement checkout page with shipping form (name/address/phone), inline validation, submit loading/error handling, and call backend capability to place an order then clear cart + redirect to order success/details."
+        },
+        {
+          "path": "frontend/src/pages/OrdersPage.tsx",
+          "operation": "create",
+          "description": "Implement orders history list for the signed-in user using backend capability; include empty/loading/error states."
+        },
+        {
+          "path": "frontend/src/pages/OrderDetailPage.tsx",
+          "operation": "create",
+          "description": "Implement order detail view showing items, totals, shipping info, and timestamp/status display using backend capability."
+        },
+        {
+          "path": "frontend/src/hooks/useOrders.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for listing current user orders and fetching a single order; handle authorization failures with user-friendly messages."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire protected routes for /checkout, /orders, and /orders/:orderId using RequireAuth; ensure navigation from cart to checkout and to order details after placement."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Minimal admin interface for catalog management (products/categories/featured) with UI restriction for non-admin users.",
+      "acceptanceCriteria": [
+        "Non-admin users cannot access admin controls (UI hides them; backend rejects calls).",
+        "Admins can create, edit, and delete products and categories.",
+        "Admins can mark/unmark products as featured.",
+        "Product changes are reflected immediately in the storefront after refresh."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAdmin.ts",
+          "operation": "create",
+          "description": "Create admin hooks to check admin status (isCallerAdmin/getCallerUserRole) and provide admin-only mutations for catalog actions; surface backend authorization failures as readable UI errors (per authorization component guidance). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/RequireAdmin.tsx",
+          "operation": "create",
+          "description": "Create admin route guard that checks admin role and renders Access Denied UI when not authorized; ensure admin pages are not discoverable via main navigation for non-admins. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create minimal admin landing page with links/tabs to manage products, categories, and featured flags."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminProductsPage.tsx",
+          "operation": "create",
+          "description": "Implement admin product list with create/edit/delete actions and featured toggle; use shadcn-ui tables/forms/dialogs for UI consistency. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminCategoriesPage.tsx",
+          "operation": "create",
+          "description": "Implement admin category management UI (create/edit/delete) and ensure category list refreshes storefront filters after changes; use shadcn-ui form components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/ProductEditorDialog.tsx",
+          "operation": "create",
+          "description": "Add product create/edit dialog with validation (required fields) and imageUrl input; built with shadcn-ui Dialog + Form controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/CategoryEditorDialog.tsx",
+          "operation": "create",
+          "description": "Add category create/edit dialog with validation using shadcn-ui Dialog + Form controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire /admin routes under RequireAdmin and add an admin-only entry point in the header/account menu (only visible when admin)."
+        },
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "modify",
+          "description": "Add admin mutation helpers and query invalidation so storefront data reflects catalog changes immediately after refresh and after admin actions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a distinct non-blue/purple visual theme with consistent typography/spacing/colors across pages (header/nav/buttons/cards/forms) plus footer.",
+      "acceptanceCriteria": [
+        "App uses a coherent theme across all views (no default-template look).",
+        "Primary and secondary actions are visually consistent across pages.",
+        "Layout includes a clear header with search and cart access, and a footer."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define Z-Amazon theme CSS variables (warm palette, non-blue/purple), typography defaults, spacing rhythm, and reusable utility classes for consistent surfaces and focus states."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions if needed to support the Z-Amazon warm color system and consistent radii/shadows used across the app."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Style header (logo, search, nav actions) to match the theme using shadcn-ui components where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "create",
+          "description": "Create footer component with themed styling and basic links/copyright."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create layout wrapper composing Header + main content container + Footer and apply consistent page spacing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap routed pages with AppLayout to ensure theme consistency across all views."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Improve UX/data handling: loading/empty/error states and checkout/admin form validation.",
+      "acceptanceCriteria": [
+        "All main pages show appropriate loading indicators while fetching data.",
+        "Empty cart/orders/search results have clear empty-state messaging.",
+        "Network/backend failures surface readable error messages.",
+        "Checkout/admin forms validate required fields and show inline errors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ui/LoadingState.tsx",
+          "operation": "create",
+          "description": "Create a reusable loading indicator component (spinner/skeleton) using shadcn-ui primitives where applicable. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ui/EmptyState.tsx",
+          "operation": "create",
+          "description": "Create a reusable empty state component (title, description, optional action) consistent with the theme."
+        },
+        {
+          "path": "frontend/src/components/ui/ErrorState.tsx",
+          "operation": "create",
+          "description": "Create a reusable error state component that maps common backend/authorization failures to friendly English messages and offers retry actions."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Add loading/empty/error states for product list and categories filter; ensure sorting/filtering works when data arrives."
+        },
+        {
+          "path": "frontend/src/pages/SearchPage.tsx",
+          "operation": "modify",
+          "description": "Add loading/empty/error states and clear messaging when no results match the query."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add loading/error state for product fetch and disable Add to cart while cart sync is pending."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Add empty state (no items), error messaging for cart sync failures, and optimistic UI with rollback where appropriate."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Add inline validation for required shipping fields and phone format; show submission progress and backend error messages."
+        },
+        {
+          "path": "frontend/src/components/admin/ProductEditorDialog.tsx",
+          "operation": "modify",
+          "description": "Add field-level validation (required name/description/category/price/imageUrl), numeric constraints for price, and readable submission errors."
+        },
+        {
+          "path": "frontend/src/components/admin/CategoryEditorDialog.tsx",
+          "operation": "modify",
+          "description": "Add validation (required name/description) and surface backend errors clearly."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Render generated static branding/hero/category image assets from frontend/public/assets/generated.",
+      "acceptanceCriteria": [
+        "Generated logo is used in the header (and optionally favicon if supported by template).",
+        "Generated home hero/banner image is displayed on the home page.",
+        "Assets are loaded from the frontend static public folder (not served via backend)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Wire the generated wordmark logo into the header using the static asset at frontend/public/assets/generated/z-amazon-logo.dim_512x256.png."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Render the generated hero banner image on the home page using frontend/public/assets/generated/z-amazon-hero.dim_1600x600.png."
+        },
+        {
+          "path": "frontend/src/components/categories/CategoryIcons.tsx",
+          "operation": "create",
+          "description": "Add a small category icon display component (e.g., strip/grid) that uses the generated image asset frontend/public/assets/generated/categories-icons-set.dim_1024x1024.png (cropped/positioned as needed) and ties into category filtering navigation."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Use CategoryIcons component near category filtering controls to visually reinforce categories and improve browsing."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "If supported by the template, add favicon/link tags referencing the generated logo asset at frontend/public/assets/generated/z-amazon-logo.dim_512x256.png (or a derived favicon placed in the same folder) while keeping assets served from the public folder."
+        }
+      ]
+    }
+  ]
+}
